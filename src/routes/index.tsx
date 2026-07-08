@@ -456,12 +456,15 @@ function Sponsors() {
         </div>
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
           {SPONSORS.map((s) => (
-            <div
-              key={s}
-              className="flex items-center justify-center border border-foreground/15 px-6 py-8 text-center"
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center border border-foreground/15 px-6 py-8 text-center transition-colors hover:border-accent hover:text-accent"
             >
-              <p className="font-display text-lg tracking-wide">{s}</p>
-            </div>
+              <p className="font-display text-lg tracking-wide">{s.name}</p>
+            </a>
           ))}
         </div>
       </div>
