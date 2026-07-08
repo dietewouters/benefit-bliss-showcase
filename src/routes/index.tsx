@@ -56,7 +56,12 @@ const ARTISTS = [
   { name: "Esko Laine", role: "Contrabass" },
 ];
 
-const SPONSORS = ["ABN·AMRO MeesPierson", "EightAdvisory", "Leuven Culture", "Malombo Foundation"];
+const SPONSORS = [
+  { name: "ABN·AMRO MeesPierson", href: "https://www.abnamro.nl" },
+  { name: "EightAdvisory", href: "https://www.eight-advisory.com" },
+  { name: "Leuven Culture", href: "https://www.leuven.be/cultuur" },
+  { name: "Malombo Foundation", href: "#" },
+];
 
 function Index() {
   return (
@@ -117,7 +122,7 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 md:grid-cols-[1.05fr_auto] md:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 md:grid-cols-2 md:px-10">
         {/* Image */}
         <div className="relative">
           <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -136,26 +141,19 @@ function Hero() {
           </div>
         </div>
 
-        {/* Vertical title */}
-        <div className="flex items-start justify-center md:justify-end">
-          <div className="flex items-start gap-6 md:gap-10">
-            <div className="hidden md:flex flex-col items-center gap-4 pt-2">
-              <span className="text-accent text-sm">✦</span>
-              <span className="h-40 w-px bg-accent/50" />
-              <span className="text-accent text-sm">✦</span>
-              <span className="h-40 w-px bg-accent/50" />
-            </div>
-
-            <h1 className="font-display text-5xl leading-[0.9] tracking-tight md:text-[7rem] md:vertical-text md:rotate-180">
-              Benefiet<span className="text-accent">·</span>concert
-            </h1>
-
-            <div className="hidden md:flex flex-col items-start gap-2 pt-4">
-              <p className="eyebrow rotate-180 [writing-mode:vertical-rl] text-foreground/60">
-                Corporate sponsor · ABN·AMRO MeesPierson · Eight Advisory
-              </p>
-            </div>
+        {/* Horizontal title */}
+        <div className="flex flex-col items-start justify-center gap-8">
+          <h1 className="font-display text-5xl leading-[0.9] tracking-tight md:text-7xl">
+            Benefiet<span className="text-accent">·</span>concert
+          </h1>
+          <div className="flex items-center gap-4">
+            <span className="h-px w-8 bg-accent/50" />
+            <span className="text-accent text-sm">✦</span>
+            <span className="h-px w-8 bg-accent/50" />
           </div>
+          <p className="eyebrow text-foreground/60">
+            Corporate sponsor · ABN·AMRO MeesPierson · Eight Advisory
+          </p>
         </div>
       </div>
     </section>
@@ -458,12 +456,15 @@ function Sponsors() {
         </div>
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
           {SPONSORS.map((s) => (
-            <div
-              key={s}
-              className="flex items-center justify-center border border-foreground/15 px-6 py-8 text-center"
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center border border-foreground/15 px-6 py-8 text-center transition-colors hover:border-accent hover:text-accent"
             >
-              <p className="font-display text-lg tracking-wide">{s}</p>
-            </div>
+              <p className="font-display text-lg tracking-wide">{s.name}</p>
+            </a>
           ))}
         </div>
       </div>
