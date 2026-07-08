@@ -56,7 +56,12 @@ const ARTISTS = [
   { name: "Esko Laine", role: "Contrabass" },
 ];
 
-const SPONSORS = ["ABN·AMRO MeesPierson", "EightAdvisory", "Leuven Culture", "Malombo Foundation"];
+const SPONSORS = [
+  { name: "ABN·AMRO MeesPierson", href: "https://www.abnamro.nl" },
+  { name: "EightAdvisory", href: "https://www.eight-advisory.com" },
+  { name: "Leuven Culture", href: "https://www.leuven.be/cultuur" },
+  { name: "Malombo Foundation", href: "#" },
+];
 
 function Index() {
   return (
