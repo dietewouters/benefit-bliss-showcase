@@ -1,13 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
 
 const NAV = [
   { label: "Home", to: "/" },
   { label: "Keizersberg", to: "/keizersberg" },
-  { label: "Ensemble", to: "/" },
-  { label: "Repertoire", to: "/" },
-  { label: "Contact", to: "/" },
+  { label: "Page 2", to: "/" },
+  { label: "Page 3", to: "/" },
+  { label: "Page 4", to: "/" },
 ];
 
 export function SiteSidebar() {
@@ -15,26 +14,27 @@ export function SiteSidebar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <>
-      {/* Mobile toggle */}
+    <div
+      className="fixed inset-y-0 left-0 z-40"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      {/* Hover trigger strip — always visible, subtle */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed left-4 top-4 z-50 grid h-10 w-10 place-items-center border border-foreground/20 bg-background md:hidden"
-        aria-label="Toggle menu"
+        aria-label="Open menu"
+        className={`absolute inset-y-0 left-0 flex w-6 flex-col items-center justify-center gap-1.5 border-r border-foreground/10 bg-background/70 backdrop-blur transition-opacity ${
+          open ? "opacity-0" : "opacity-100"
+        }`}
       >
-        {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        <span className="h-px w-3 bg-foreground/50" />
+        <span className="h-px w-3 bg-foreground/50" />
+        <span className="h-px w-3 bg-foreground/50" />
       </button>
 
-      {/* Backdrop mobile */}
-      {open && (
-        <div
-          className="fixed inset-0 z-30 bg-foreground/20 md:hidden"
-          onClick={() => setOpen(false)}
-        />
-      )}
-
+      {/* Sliding panel */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-foreground/10 bg-background px-6 py-8 transition-transform md:translate-x-0 ${
+        className={`h-full w-60 flex flex-col border-r border-foreground/10 bg-background px-6 py-8 shadow-xl transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -89,6 +89,6 @@ export function SiteSidebar() {
           MMXXIII
         </div>
       </aside>
-    </>
+    </div>
   );
 }
