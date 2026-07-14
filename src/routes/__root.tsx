@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Two evenings of chamber music in Leuven, in support of hemophilia care. 13 & 15 November — Keizersberg.",
+          "Twee avonden kamermuziek in Leuven, ten voordele van hemofiliezorg. 13 & 15 november — Keizersberg.",
       },
       {
         property: "og:title",
@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Two evenings of chamber music in Leuven, in support of hemophilia care.",
+          "Twee avonden kamermuziek in Leuven, ten voordele van hemofiliezorg.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
