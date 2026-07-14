@@ -24,8 +24,9 @@ function HomePage() {
       </h1>
 
       <p className="mt-10 max-w-lg text-muted-foreground leading-relaxed">
-        Five principal players from the Berliner Philharmoniker — gathered, from
-        time to time, for evenings of chamber music in aid of those in need.
+        Vijf eerste stemmen van de Berliner Philharmoniker — nu en dan
+        samengebracht voor avonden van kamermuziek ten voordele van wie hulp
+        nodig heeft.
       </p>
 
       <div className="ornament mt-14" />

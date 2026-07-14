@@ -1,12 +1,13 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 const NAV = [
   { label: "Home", to: "/" },
   { label: "Keizersberg", to: "/keizersberg" },
-  { label: "Page 2", to: "/" },
-  { label: "Page 3", to: "/" },
-  { label: "Page 4", to: "/" },
+  { label: "Pagina 2", to: "/" },
+  { label: "Pagina 3", to: "/" },
+  { label: "Pagina 4", to: "/" },
 ];
 
 export function SiteSidebar() {
@@ -14,30 +15,42 @@ export function SiteSidebar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div
-      className="fixed inset-y-0 left-0 z-40"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      {/* Hover trigger strip — always visible, subtle */}
+    <>
+      {/* Always-visible menu button */}
       <button
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(true)}
         aria-label="Open menu"
-        className={`absolute inset-y-0 left-0 flex w-6 flex-col items-center justify-center gap-1.5 border-r border-foreground/10 bg-background/70 backdrop-blur transition-opacity ${
-          open ? "opacity-0" : "opacity-100"
+        className={`fixed left-4 top-4 z-50 flex items-center gap-2 border border-foreground/20 bg-background/90 px-3 py-2 shadow-md backdrop-blur transition-opacity hover:border-accent hover:text-accent ${
+          open ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
-        <span className="h-px w-3 bg-foreground/50" />
-        <span className="h-px w-3 bg-foreground/50" />
-        <span className="h-px w-3 bg-foreground/50" />
+        <Menu className="h-4 w-4" />
+        <span className="text-xs uppercase tracking-[0.25em]">Menu</span>
       </button>
+
+      {/* Backdrop */}
+      {open && (
+        <button
+          aria-label="Sluit menu"
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-sm"
+        />
+      )}
 
       {/* Sliding panel */}
       <aside
-        className={`h-full w-60 flex flex-col border-r border-foreground/10 bg-background px-6 py-8 shadow-xl transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-foreground/10 bg-background px-6 py-8 shadow-xl transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
+        <button
+          onClick={() => setOpen(false)}
+          aria-label="Sluit menu"
+          className="absolute right-3 top-3 p-2 text-foreground/60 hover:text-accent"
+        >
+          <X className="h-4 w-4" />
+        </button>
+
         <Link
           to="/"
           onClick={() => setOpen(false)}
@@ -89,6 +102,6 @@ export function SiteSidebar() {
           MMXXIII
         </div>
       </aside>
-    </div>
+    </>
   );
 }

@@ -15,51 +15,51 @@ export const Route = createFileRoute("/keizersberg")({
 
 const NAV = [
   { label: "Concert", href: "#concert" },
-  { label: "Charities", href: "#charities" },
-  { label: "Artists", href: "#artists" },
-  { label: "Location", href: "#location" },
+  { label: "Goede doelen", href: "#charities" },
+  { label: "Artiesten", href: "#artists" },
+  { label: "Locatie", href: "#location" },
   { label: "Tickets", href: "#tickets" },
   { label: "Sponsors", href: "#sponsors" },
 ];
 
 const GALLERY = [
-  { src: gallery1, caption: "Streichquintett — rehearsal, Berlin" },
-  { src: gallery2, caption: "In the hands of the cellist" },
+  { src: gallery1, caption: "Strijkkwintet — repetitie, Berlijn" },
+  { src: gallery2, caption: "In de handen van de cellist" },
   { src: gallery3, caption: "Abdij van Keizersberg, Leuven" },
   { src: gallery4, caption: "Manuscript — Schubert, D. 956" },
-  { src: gallery5, caption: "Opening night, 2023 edition" },
+  { src: gallery5, caption: "Openingsavond, editie 2023" },
 ];
 
 const CHARITIES = [
   {
     name: "AHVH",
-    subtitle: "Vereniging van hemofilie",
-    body: "Association supporting people with hemophilia and other bleeding disorders across Belgium.",
+    subtitle: "Vereniging voor hemofilie",
+    body: "Vereniging die mensen met hemofilie en andere bloedingsstoornissen in België ondersteunt.",
   },
   {
-    name: "HHT Belgium",
+    name: "HHT België",
     subtitle: "Rendu-Osler-Weber",
-    body: "Advocacy and research for patients living with hereditary hemorrhagic telangiectasia.",
+    body: "Belangenbehartiging en onderzoek voor patiënten met erfelijke hemorragische teleangiëctasie.",
   },
   {
     name: "Centre Médical Malombo",
     subtitle: "DR Congo",
-    body: "A rural clinic in the Kivu region providing maternal and pediatric care to underserved communities.",
+    body: "Een landelijke kliniek in de Kivu-regio die moeder- en kinderzorg biedt aan kwetsbare gemeenschappen.",
   },
 ];
 
 const ARTISTS = [
-  { name: "Aylen Pritchin", role: "First violin" },
-  { name: "Alessandro Cappone", role: "Second violin" },
-  { name: "Naoko Shimizu", role: "Viola" },
-  { name: "Bruno Delepelaire", role: "Violoncello" },
-  { name: "Esko Laine", role: "Contrabass" },
+  { name: "Aylen Pritchin", role: "Eerste viool" },
+  { name: "Alessandro Cappone", role: "Tweede viool" },
+  { name: "Naoko Shimizu", role: "Altviool" },
+  { name: "Bruno Delepelaire", role: "Cello" },
+  { name: "Esko Laine", role: "Contrabas" },
 ];
 
 const SPONSORS = [
   { name: "ABN·AMRO MeesPierson", href: "https://www.abnamro.nl" },
   { name: "EightAdvisory", href: "https://www.eight-advisory.com" },
-  { name: "Leuven Culture", href: "https://www.leuven.be/cultuur" },
+  { name: "Leuven Cultuur", href: "https://www.leuven.be/cultuur" },
   { name: "Malombo Foundation", href: "#" },
 ];
 
@@ -93,7 +93,7 @@ function Ornament({ className = "" }: { className?: string }) {
 function Header() {
   return (
     <header className="absolute top-0 left-0 right-0 z-20">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 pl-20 md:px-10 md:pl-24">
         <Link to="/" className="font-display text-xl tracking-wide">
           P<span className="text-accent">·</span>S<span className="text-accent">·</span>B
         </Link>
@@ -128,7 +128,7 @@ function Hero() {
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             <img
               src={heroViolin}
-              alt="Violin resting on wood"
+              alt="Viool op hout"
               width={1408}
               height={1600}
               className="h-full w-full object-cover"
@@ -152,7 +152,7 @@ function Hero() {
             <span className="h-px w-8 bg-accent/50" />
           </div>
           <p className="eyebrow text-foreground/60">
-            Corporate sponsor · ABN·AMRO MeesPierson · Eight Advisory
+            Hoofdsponsor · ABN·AMRO MeesPierson · Eight Advisory
           </p>
         </div>
       </div>
@@ -230,8 +230,8 @@ function Charities() {
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <SectionHeader
           eyebrow="Voor het goede doel"
-          title="The charities"
-          intro="All net proceeds are shared equally between three organisations working in patient care and rural medicine."
+          title="De goede doelen"
+          intro="De volledige netto-opbrengst wordt gelijk verdeeld over drie organisaties die zich inzetten voor patiëntenzorg en landelijke geneeskunde."
         />
         <div className="grid gap-10 md:grid-cols-3">
           {CHARITIES.map((c) => (
@@ -255,9 +255,9 @@ function Artists() {
     <section id="artists" className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <SectionHeader
-          eyebrow="The ensemble"
+          eyebrow="Het ensemble"
           title="Philharmonisches Streichquintett Berlin"
-          intro="Five principal players from the Berliner Philharmoniker, gathered for two evenings of Schubert, Dvořák and Brahms."
+          intro="Vijf eerste stemmen van de Berliner Philharmoniker, samengebracht voor twee avonden Schubert, Dvořák en Brahms."
         />
 
         <ul className="divide-y divide-foreground/15 border-y border-foreground/15">
@@ -291,7 +291,7 @@ function Gallery() {
   return (
     <section className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <SectionHeader eyebrow="Impressions" title="Moments from the stage" />
+        <SectionHeader eyebrow="Impressies" title="Momenten van het podium" />
 
         <div className="relative">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-foreground/5">
@@ -321,18 +321,18 @@ function Gallery() {
           <div className="mt-6 flex items-center justify-between">
             <button
               onClick={prev}
-              aria-label="Previous image"
+              aria-label="Vorige afbeelding"
               className="group flex items-center gap-3 eyebrow text-foreground/70 hover:text-accent"
             >
               <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-              Prev
+              Vorige
             </button>
             <div className="flex gap-2">
               {GALLERY.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setIndex(i)}
-                  aria-label={`Go to image ${i + 1}`}
+                  aria-label={`Ga naar afbeelding ${i + 1}`}
                   className={`h-px w-10 transition-all ${
                     i === index ? "bg-accent h-[2px]" : "bg-foreground/25"
                   }`}
@@ -341,10 +341,10 @@ function Gallery() {
             </div>
             <button
               onClick={next}
-              aria-label="Next image"
+              aria-label="Volgende afbeelding"
               className="group flex items-center gap-3 eyebrow text-foreground/70 hover:text-accent"
             >
-              Next
+              Volgende
               <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
@@ -360,12 +360,12 @@ function Location() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-2 md:px-10">
         <div>
           <Ornament className="mb-4" />
-          <p className="eyebrow text-accent">The venue</p>
+          <p className="eyebrow text-accent">De locatie</p>
           <h2 className="mt-3 font-display text-4xl md:text-5xl">Abdij van Keizersberg</h2>
           <p className="mt-6 leading-relaxed text-muted-foreground">
-            Perched above the old town of Leuven, the Keizersberg Abbey offers a chapel with rare
-            acoustic clarity. The programme has been chosen to make the most of its intimate,
-            resonant space.
+            Hoog boven het oude centrum van Leuven biedt de Abdij van Keizersberg
+            een kapel met uitzonderlijke akoestiek. Het programma is gekozen om
+            deze intieme, resonerende ruimte tot haar recht te laten komen.
           </p>
           <div className="mt-8 space-y-3 text-sm">
             <p className="flex items-center gap-3">
@@ -374,7 +374,7 @@ function Location() {
             </p>
             <p className="flex items-center gap-3">
               <Clock className="h-4 w-4 text-accent" />
-              Doors open 45 minutes before each performance
+              Deuren open 45 minuten voor aanvang
             </p>
           </div>
         </div>
@@ -382,7 +382,7 @@ function Location() {
         <div className="relative aspect-[4/5] overflow-hidden">
           <img
             src={gallery3}
-            alt="Concert hall interior"
+            alt="Interieur concertzaal"
             width={1200}
             height={900}
             loading="lazy"
@@ -398,15 +398,16 @@ function Tickets() {
   return (
     <section id="tickets" className="py-24 md:py-32">
       <div className="mx-auto max-w-3xl px-6 text-center md:px-10">
-        <SectionHeader eyebrow="Info & Tickets" title="Reserve your seat" />
+        <SectionHeader eyebrow="Info & Tickets" title="Reserveer uw plaats" />
         <p className="text-muted-foreground leading-relaxed">
-          Two performances, limited to 220 seats each. Booking is done via our partner page below —
-          all proceeds after production costs go directly to the three organisations featured.
+          Twee voorstellingen, telkens beperkt tot 220 plaatsen. Reserveren
+          gebeurt via onze partnerpagina hieronder — de volledige opbrengst na
+          productiekosten gaat naar de drie goede doelen.
         </p>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          <TicketCard tier="Standard" price="€45" note="Free seating" />
-          <TicketCard tier="Benefactor" price="€120" note="Reserved seating · reception" featured />
+          <TicketCard tier="Standaard" price="€45" note="Vrije plaats" />
+          <TicketCard tier="Weldoener" price="€120" note="Gereserveerde plaats · receptie" featured />
         </div>
 
         <a
@@ -452,7 +453,7 @@ function Sponsors() {
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="text-center">
           <Ornament className="mb-3" />
-          <p className="eyebrow text-accent">With the support of</p>
+          <p className="eyebrow text-accent">Met de steun van</p>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
           {SPONSORS.map((s) => (
