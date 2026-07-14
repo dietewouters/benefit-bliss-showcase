@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ProjectenRouteImport } from './routes/projecten'
 import { Route as KeizersbergRouteImport } from './routes/keizersberg'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ProjectenRoute = ProjectenRouteImport.update({
+  id: '/projecten',
+  path: '/projecten',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KeizersbergRoute = KeizersbergRouteImport.update({
   id: '/keizersberg',
   path: '/keizersberg',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/keizersberg': typeof KeizersbergRoute
+  '/projecten': typeof ProjectenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/keizersberg': typeof KeizersbergRoute
+  '/projecten': typeof ProjectenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/keizersberg': typeof KeizersbergRoute
+  '/projecten': typeof ProjectenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/keizersberg'
+  fullPaths: '/' | '/keizersberg' | '/projecten'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/keizersberg'
-  id: '__root__' | '/' | '/keizersberg'
+  to: '/' | '/keizersberg' | '/projecten'
+  id: '__root__' | '/' | '/keizersberg' | '/projecten'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   KeizersbergRoute: typeof KeizersbergRoute
+  ProjectenRoute: typeof ProjectenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/projecten': {
+      id: '/projecten'
+      path: '/projecten'
+      fullPath: '/projecten'
+      preLoaderRoute: typeof ProjectenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/keizersberg': {
       id: '/keizersberg'
       path: '/keizersberg'
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   KeizersbergRoute: KeizersbergRoute,
+  ProjectenRoute: ProjectenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

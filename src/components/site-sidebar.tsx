@@ -4,10 +4,8 @@ import { Menu, X } from "lucide-react";
 
 const NAV = [
   { label: "Home", to: "/" },
+  { label: "Projecten", to: "/projecten" },
   { label: "Keizersberg", to: "/keizersberg" },
-  { label: "Pagina 2", to: "/" },
-  { label: "Pagina 3", to: "/" },
-  { label: "Pagina 4", to: "/" },
 ];
 
 export function SiteSidebar() {
