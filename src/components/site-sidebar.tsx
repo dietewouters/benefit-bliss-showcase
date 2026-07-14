@@ -52,19 +52,9 @@ export function SiteSidebar() {
           <X className="h-4 w-4" />
         </button>
 
-        <Link
-          to="/"
-          onClick={() => setOpen(false)}
-          className="font-display text-2xl tracking-wide"
-        >
-          P<span className="text-accent">·</span>S
-          <span className="text-accent">·</span>B
+        <Link to="/" onClick={() => setOpen(false)} className="font-display text-2xl tracking-wide">
+          Lovon.be
         </Link>
-        <p className="mt-2 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          Philharmonisches
-          <br />
-          Streichquintett Berlin
-        </p>
 
         <div className="my-8 flex items-center gap-3">
           <span className="h-px flex-1 bg-foreground/15" />
@@ -99,12 +89,6 @@ export function SiteSidebar() {
             );
           })}
         </nav>
-
-        <div className="mt-auto pt-8 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          Est. Berlin
-          <br />
-          MMXXIII
-        </div>
       </aside>
     </>
   );
